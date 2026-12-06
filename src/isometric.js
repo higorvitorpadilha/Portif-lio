@@ -77,6 +77,20 @@ export function projectIso(x, y, z, originX, originY, scale, parallaxX = 0, para
   return { x: sx, y: sy };
 }
 
+export function getSafeOriginY(nodes, height, scale) {
+  const topPadding = 12;
+  const labelOffset = 21;
+  const maxFloat = 0.415;
+  const topmostLabel = nodes.reduce((top, node) => {
+    const projectedOffset =
+      (node.x + node.y - 0.38) * ISO_SIN * scale -
+      (node.z + node.h + maxFloat + 0.14) * scale * 1.12;
+    return Math.min(top, projectedOffset - labelOffset);
+  }, 0);
+
+  return Math.max(height * 0.58, topPadding - topmostLabel);
+}
+
 function hexToRgba(hex, alpha) {
   const clean = hex.replace('#', '');
   const r = parseInt(clean.slice(0, 2), 16);
@@ -373,8 +387,8 @@ export class IsometricScene {
     ctx.clearRect(0, 0, width, height);
 
     const originX = width * 0.5;
-    const originY = height * 0.58;
     const scale = Math.min(width, height) * 0.175;
+    const originY = getSafeOriginY(config.nodes, height, scale);
     const ease = 1 - Math.pow(1 - this.transitionProgress, 3);
 
     // Subtle radial ambient light behind the isometric plinth

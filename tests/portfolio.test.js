@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { PILLARS, TECHNOLOGIES, PROJECTS } from '../src/data.js';
-import { projectIso } from '../src/isometric.js';
+import { getSafeOriginY, ISO_MODES, projectIso } from '../src/isometric.js';
 import { computeTiltState } from '../src/tilt.js';
 import { AVAILABLE_COMMANDS, executeCommand } from '../src/terminal.js';
 import { initPortfolio } from '../src/app.js';
@@ -15,7 +15,10 @@ function createDom() {
     url: 'http://localhost/',
   });
   dom.window.localStorage.setItem('hp_lang', 'pt');
-  dom.window.requestAnimationFrame = () => 1;
+  dom.window.requestAnimationFrame = (callback) => {
+    callback(0);
+    return 1;
+  };
   dom.window.cancelAnimationFrame = () => {};
   dom.window.HTMLElement.prototype.getBoundingClientRect = () => ({
     width: 200,
@@ -45,6 +48,29 @@ describe('Obsidian portfolio', () => {
     expect(point).toHaveProperty('y');
   });
 
+  it('keeps every mode label inside the canvas during its initial float', () => {
+    const width = 640;
+    const height = 365;
+    const scale = Math.min(width, height) * 0.175;
+
+    for (const mode of Object.values(ISO_MODES)) {
+      const originY = getSafeOriginY(mode.nodes, height, scale);
+      for (const node of mode.nodes) {
+        const labelCenter = projectIso(
+          node.x,
+          node.y,
+          node.z + node.h + 0.415 + 0.14,
+          width / 2,
+          originY,
+          scale,
+          -1,
+          -1
+        );
+        expect(labelCenter.y - 21).toBeGreaterThanOrEqual(12);
+      }
+    }
+  });
+
   it('calculates 3D tilt and specular coordinates', () => {
     const state = computeTiltState(150, 50, { width: 200, height: 100, left: 10, top: 20 });
     expect(state.rotateX).toBeGreaterThan(0);
@@ -72,5 +98,46 @@ describe('Obsidian portfolio', () => {
     dom.window.document.querySelector('[data-lang-btn="en"]').click();
     expect(dom.window.document.documentElement.lang).toBe('en');
     expect(dom.window.document.querySelector('[data-lang-btn="en"]').getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('keeps all navigation links in a keyboard-focusable horizontal scroll region', () => {
+    const dom = createDom();
+    const linksRegion = dom.window.document.querySelector('.pill-links');
+    initPortfolio(dom.window.document, { initialLang: 'pt', skipCanvas: true });
+    expect(linksRegion.getAttribute('tabindex')).toBe('0');
+    expect(linksRegion.querySelectorAll('a')).toHaveLength(6);
+
+    const styles = fs.readFileSync(path.resolve(process.cwd(), 'styles.css'), 'utf8');
+    expect(styles).toMatch(/\.pill-links\s*\{[^}]*overflow-x:\s*auto/s);
+    expect(styles).toMatch(/\.pill-link\s*\{[^}]*flex:\s*0 0 auto/s);
+    expect(styles).toMatch(/\.lang-btn\s*\{[^}]*white-space:\s*nowrap/s);
+
+    const lastLink = linksRegion.querySelector('a:last-child');
+    const scrollBy = vi.fn();
+    linksRegion.scrollBy = scrollBy;
+    linksRegion.getBoundingClientRect = () => ({ left: 0, right: 150 });
+    lastLink.getBoundingClientRect = () => ({ left: 100, right: 170 });
+    lastLink.dispatchEvent(new dom.window.FocusEvent('focusin', { bubbles: true }));
+    expect(scrollBy).toHaveBeenCalledWith({ left: 28, behavior: 'smooth' });
+  });
+
+  it('configures browser referrer metadata and deployment security headers', () => {
+    const dom = createDom();
+    const referrer = dom.window.document.querySelector('meta[name="referrer"]');
+    expect(referrer.getAttribute('content')).toBe('strict-origin-when-cross-origin');
+
+    const config = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf8'));
+    const headers = config.headers.find((entry) => entry.source === '/(.*)').headers;
+    const values = Object.fromEntries(headers.map(({ key, value }) => [key, value]));
+    expect(values['X-Content-Type-Options']).toBe('nosniff');
+    expect(values['X-Frame-Options']).toBe('DENY');
+    expect(values['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
+    expect(values['Permissions-Policy']).toContain('camera=()');
+    expect(values['Permissions-Policy']).toContain('microphone=()');
+    expect(values['Permissions-Policy']).toContain('geolocation=()');
+    expect(values['Content-Security-Policy']).toContain("default-src 'self'");
+    expect(values['Content-Security-Policy']).toContain('https://fonts.googleapis.com');
+    expect(values['Content-Security-Policy']).toContain('https://fonts.gstatic.com');
+    expect(values['Content-Security-Policy']).toContain('https://avatars.githubusercontent.com');
   });
 });

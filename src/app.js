@@ -359,6 +359,38 @@ export function initPortfolio(doc = document, options = {}) {
 
   // Floating pill navigation active highlight on scroll
   const navLinks = Array.from(doc.querySelectorAll('.pill-link[href^="#"]'));
+  const navScrollRegion = doc.querySelector('.pill-links');
+  if (navScrollRegion) {
+    navScrollRegion.addEventListener('focusin', (event) => {
+      const focusedLink = event.target?.closest?.('.pill-link');
+      if (!focusedLink) return;
+
+      const keepFocusedLinkVisible = () => {
+        const regionBounds = navScrollRegion.getBoundingClientRect();
+        const linkBounds = focusedLink.getBoundingClientRect();
+        const edgePadding = 8;
+        if (linkBounds.left < regionBounds.left + edgePadding) {
+          navScrollRegion.scrollBy({
+            left: linkBounds.left - regionBounds.left - edgePadding,
+            behavior: 'smooth',
+          });
+        } else if (linkBounds.right > regionBounds.right - edgePadding) {
+          navScrollRegion.scrollBy({
+            left: linkBounds.right - regionBounds.right + edgePadding,
+            behavior: 'smooth',
+          });
+        }
+      };
+
+      const view = doc.defaultView;
+      if (view && typeof view.requestAnimationFrame === 'function') {
+        view.requestAnimationFrame(keepFocusedLinkVisible);
+      } else {
+        keepFocusedLinkVisible();
+      }
+    });
+  }
+
   if (typeof IntersectionObserver !== 'undefined' && navLinks.length > 0) {
     const sections = navLinks
       .map((link) => doc.querySelector(link.getAttribute('href')))

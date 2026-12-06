@@ -21,11 +21,12 @@ Acesse `http://localhost:5173`.
 ## Testes e verificacao
 
 ```bash
+npm run typecheck
 npm test
-npm run check
+npm run build
 ```
 
-O comando `npm run check` valida arquivos publicados, JSONs e as tags principais do `index.html`.
+O `typecheck` valida a sintaxe dos módulos JavaScript (o projeto não contém TypeScript). O build estático valida arquivos publicados, JSONs e tags principais do `index.html`.
 
 ## Deploy
 

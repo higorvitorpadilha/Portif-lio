@@ -110,17 +110,26 @@ button {
 
 .pill-links {
   display: flex;
+  flex: 1 1 0;
   align-items: center;
   gap: 0.15rem;
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
+  scroll-behavior: smooth;
 }
 
 .pill-links::-webkit-scrollbar {
   display: none;
 }
 
+.pill-links:focus-visible {
+  outline: 2px solid var(--accent-ice);
+  outline-offset: 3px;
+}
+
 .pill-link {
+  flex: 0 0 auto;
   padding: 0.42rem 0.78rem;
   border-radius: var(--radius-pill);
   font-size: 0.82rem;
@@ -142,6 +151,7 @@ button {
 
 .lang-toggle {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   padding: 0.18rem;
   border-radius: var(--radius-pill);
@@ -157,6 +167,7 @@ button {
   font-size: 0.7rem;
   font-weight: 600;
   padding: 0.3rem 0.55rem;
+  white-space: nowrap;
   border-radius: var(--radius-pill);
   transition: color 0.16s ease, background-color 0.16s ease;
 }
@@ -830,8 +841,37 @@ button {
 }
 
 @media (max-width: 680px) {
+  .pill-links {
+    padding-right: 0.35rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-padding-right: 1rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .pill-links::-webkit-scrollbar {
+    display: block;
+    height: 3px;
+  }
+
+  .pill-links::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.5);
+    border-radius: 9999px;
+  }
+
   .pill-brand span {
     display: none;
+  }
+
+  .pill-link {
+    scroll-snap-align: start;
+  }
+
+  .pill-link:last-child {
+    margin-right: 0.5rem;
+    padding-right: 1.28rem;
   }
 
   .hero-metrics {
