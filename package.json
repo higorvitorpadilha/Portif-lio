@@ -1,0 +1,16 @@
+{
+  "name": "higor-padilha-obsidian-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "test": "vitest run",
+    "check": "node scripts/verify-build.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "vitest": "^3.2.4"
+  }
+}
