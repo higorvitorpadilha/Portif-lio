@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Higor Padilha — Backend, Engenharia de Dados &amp; IA Aplicada</title>
+    <meta
+      name="description"
+      content="Portfólio de engenharia de software de Higor Padilha — Arquitetura Backend, Engenharia de Dados & ETL, Cloud/Containers/CI-CD e GenAI Aplicada."
+    />
+    <meta name="theme-color" content="#080A0F" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Floating Pill Navigation -->
+    <header class="nav-shell" role="banner">
+      <nav class="floating-pill" aria-label="Primary navigation">
+        <a class="pill-brand" href="#overview" aria-label="Higor Padilha Home">
+          <img
+            class="brand-avatar"
+            src="https://avatars.githubusercontent.com/u/144260152?v=4"
+            alt="Higor Padilha"
+            width="24"
+            height="24"
+          />
+          <span>higor.dev</span>
+        </a>
+
+        <div class="pill-links">
+          <a class="pill-link is-active" href="#overview" data-i18n="nav.overview">Visão Geral</a>
+          <a class="pill-link" href="#pillars" data-i18n="nav.pillars">Pilares</a>
+          <a class="pill-link" href="#stack" data-i18n="nav.stack">Stack</a>
+          <a class="pill-link" href="#projects" data-i18n="nav.projects">Projetos</a>
+          <a class="pill-link" href="#terminal" data-i18n="nav.terminal">Terminal</a>
+          <a class="pill-link" href="#contact" data-i18n="nav.contact">Contato</a>
+        </div>
+
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang-btn="pt" aria-pressed="true">PT-BR</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero & Interactive 3D Isometric Architecture Stage -->
+      <section id="overview" class="section hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="hero.eyebrow">MATÃO, SP · DISPONÍVEL PARA PROJETOS DE ENGENHARIA</p>
+            <h1 class="hero-title">
+              <span data-i18n="hero.titleLine1">Sistemas distribuídos,</span><br />
+              <span class="hero-title-muted" data-i18n="hero.titleLine2">dados resilientes &amp; IA aplicada.</span>
+            </h1>
+            <p id="hero-bio" class="hero-bio">
+              Engenheiro de Software focado em Backend, Dados e IA — construindo APIs REST escaláveis, pipelines ETL resilientes, infraestrutura Cloud/Docker e sistemas GenAI com RAG.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects" data-i18n="hero.ctaProjects">Explorar Projetos</a>
+              <a class="btn btn-secondary" href="#terminal" data-i18n="hero.ctaTerminal">Abrir Terminal</a>
+              <a
+                class="btn btn-ghost"
+                href="https://github.com/higorvitorpadilha"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="hero.ctaGithub"
+                >GitHub ↗</a
+              >
+            </div>
+
+            <dl class="hero-metrics">
+              <div class="metric-item">
+                <dt data-i18n="hero.metricRepos">Repositórios Públicos</dt>
+                <dd>32</dd>
+              </div>
+              <div class="metric-item">
+                <dt data-i18n="hero.metricPillars">Pilares de Engenharia</dt>
+                <dd>04</dd>
+              </div>
+              <div class="metric-item">
+                <dt data-i18n="hero.metricTech">Tecnologias Core</dt>
+                <dd>18</dd>
+              </div>
+              <div class="metric-item">
+                <dt data-i18n="hero.metricProjects">Projetos em Destaque</dt>
+                <dd>06</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="canvas-stage" aria-label="Interactive 3D isometric architecture diagram">
+            <div class="canvas-header">
+              <span class="mono-label" data-i18n="canvas.label">ARQUITETURA INTERATIVA 3D · 60 FPS</span>
+              <span id="canvas-fps" class="fps-badge">60 FPS</span>
+            </div>
+
+            <div class="canvas-viewport">
+              <canvas id="iso-canvas" aria-label="3D Isometric Architecture Canvas"></canvas>
+            </div>
+
+            <div class="canvas-controls">
+              <div class="mode-switcher" role="group" aria-label="Architecture mode">
+                <button
+                  type="button"
+                  id="mode-fullstack"
+                  class="mode-btn is-active"
+                  data-canvas-mode="fullstack"
+                  data-i18n="canvas.modes.fullstack"
+                  aria-pressed="true"
+                >
+                  Full Stack
+                </button>
+                <button
+                  type="button"
+                  id="mode-backend"
+                  class="mode-btn"
+                  data-canvas-mode="backend"
+                  data-i18n="canvas.modes.backend"
+                  aria-pressed="false"
+                >
+                  Backend
+                </button>
+                <button
+                  type="button"
+                  id="mode-cloud-ai"
+                  class="mode-btn"
+                  data-canvas-mode="cloud-ai"
+                  data-i18n="canvas.modes.cloud-ai"
+                  aria-pressed="false"
+                >
+                  Cloud &amp; AI
+                </button>
+              </div>
+              <p id="canvas-telemetry" class="canvas-telemetry"></p>
+              <p class="canvas-hint" data-i18n="canvas.hint">
+                Mova o cursor para inclinar a câmera · alterne o modo abaixo
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Engineering Pillars -->
+      <section id="pillars" class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow" data-i18n="pillars.eyebrow">FOCO DE ENGENHARIA</p>
+            <h2 class="section-title" data-i18n="pillars.title">Quatro pilares arquiteturais.</h2>
+            <p class="section-subtitle" data-i18n="pillars.subtitle">
+              Da modelagem de APIs previsíveis até pipelines Lakehouse, containers em nuvem e integração prática de LLMs.
+            </p>
+          </div>
+          <div id="pillars-grid" class="pillars-grid"></div>
+        </div>
+      </section>
+
+      <!-- 18 Core Technologies -->
+      <section id="stack" class="section">
+        <div class="container">
+          <div class="section-head section-head-row">
+            <div>
+              <p class="eyebrow" data-i18n="stack.eyebrow">CORE STACK · 18 TECNOLOGIAS</p>
+              <h2 class="section-title" data-i18n="stack.title">Ferramentas de produção.</h2>
+              <p class="section-subtitle" data-i18n="stack.subtitle">
+                Stack validada em projetos reais de backend, engenharia de dados, observabilidade, cloud e IA generativa.
+              </p>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Filter technologies">
+              <button type="button" class="filter-btn is-active" data-stack-filter="all" data-i18n="stack.filters.all" aria-pressed="true">
+                Todas (18)
+              </button>
+              <button type="button" class="filter-btn" data-stack-filter="languages" data-i18n="stack.filters.languages" aria-pressed="false">
+                Linguagens &amp; Frameworks (10)
+              </button>
+              <button type="button" class="filter-btn" data-stack-filter="cloud" data-i18n="stack.filters.cloud" aria-pressed="false">
+                Dados, Cloud &amp; DevOps (8)
+              </button>
+            </div>
+          </div>
+          <div id="stack-grid" class="stack-grid"></div>
+        </div>
+      </section>
+
+      <!-- 6 Featured Projects -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-head section-head-row">
+            <div>
+              <p class="eyebrow" data-i18n="projects.eyebrow">PROJETOS EM DESTAQUE · 6 REPOSITÓRIOS</p>
+              <h2 class="section-title" data-i18n="projects.title">Engenharia aplicada no GitHub.</h2>
+              <p class="section-subtitle" data-i18n="projects.subtitle">
+                Sistemas publicados em github.com/higorvitorpadilha cobrindo CI/CD na AWS, observabilidade, ETL, testes de integração e plataformas sustentáveis.
+              </p>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Filter projects">
+              <button type="button" class="filter-btn is-active" data-project-filter="all" data-i18n="projects.filters.all" aria-pressed="true">
+                Todos (6)
+              </button>
+              <button type="button" class="filter-btn" data-project-filter="fullstack" data-i18n="projects.filters.fullstack" aria-pressed="false">
+                Full Stack
+              </button>
+              <button type="button" class="filter-btn" data-project-filter="backend" data-i18n="projects.filters.backend" aria-pressed="false">
+                Backend
+              </button>
+              <button type="button" class="filter-btn" data-project-filter="cloud-ai" data-i18n="projects.filters.cloud-ai" aria-pressed="false">
+                Cloud &amp; AI
+              </button>
+            </div>
+          </div>
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Terminal -->
+      <section id="terminal" class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow" data-i18n="terminal.eyebrow">SHELL INTERATIVO</p>
+            <h2 class="section-title" data-i18n="terminal.title">Inspecione o perfil via CLI.</h2>
+            <p class="section-subtitle" data-i18n="terminal.subtitle">
+              Execute comandos para consultar pilares, stack, projetos, alternar o modo do canvas 3D ou trocar o idioma.
+            </p>
+          </div>
+
+          <div class="terminal-window" role="region" aria-label="Interactive portfolio terminal">
+            <div class="terminal-chrome">
+              <div class="chrome-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-amber"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="terminal-title">higorvitorpadilha@obsidian — zsh</span>
+              <span class="terminal-hint">TAB · ↑↓</span>
+            </div>
+
+            <div id="terminal-output" class="terminal-output" aria-live="polite"></div>
+
+            <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+              <label for="terminal-input" class="term-prompt">higor@obsidian:~$</label>
+              <input
+                id="terminal-input"
+                type="text"
+                class="terminal-input"
+                spellcheck="false"
+                placeholder="Digite um comando (ex: help, projects, stack, mode cloud)..."
+              />
+            </form>
+
+            <div class="terminal-shortcuts">
+              <span class="shortcuts-label" data-i18n="terminal.quickLabel">Atalhos:</span>
+              <button type="button" class="quick-chip" data-quick-cmd="help">help</button>
+              <button type="button" class="quick-chip" data-quick-cmd="whoami">whoami</button>
+              <button type="button" class="quick-chip" data-quick-cmd="pillars">pillars</button>
+              <button type="button" class="quick-chip" data-quick-cmd="stack">stack</button>
+              <button type="button" class="quick-chip" data-quick-cmd="projects">projects</button>
+              <button type="button" class="quick-chip" data-quick-cmd="mode cloud">mode cloud</button>
+              <button type="button" class="quick-chip" data-quick-cmd="status">status</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section contact-section">
+        <div class="container">
+          <div class="contact-card">
+            <p class="eyebrow" data-i18n="contact.eyebrow">CONECTE-SE</p>
+            <h2 class="section-title" data-i18n="contact.title">Vamos construir algo sólido.</h2>
+            <p class="section-subtitle" data-i18n="contact.subtitle">
+              Aberto a oportunidades em Engenharia de Backend, Engenharia de Dados, Cloud/DevOps e IA Aplicada.
+            </p>
+            <div class="contact-actions">
+              <button type="button" id="copy-email-btn" class="btn btn-primary">
+                <span data-i18n="contact.copyEmail">Copiar e-mail</span>
+                <span class="mono-inline">higorvitorpadilha@gmail.com</span>
+              </button>
+              <a
+                class="btn btn-secondary"
+                href="https://www.linkedin.com/in/higor-padilha-41aaa4236"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="contact.openLinkedin"
+                >LinkedIn</a
+              >
+              <a
+                class="btn btn-ghost"
+                href="https://github.com/higorvitorpadilha"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="contact.openGithub"
+                >GitHub</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Higor Padilha</span>
+        <span data-i18n="footer.builtWith">Construído com precisão obsidian · Dados reais de github.com/higorvitorpadilha</span>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
