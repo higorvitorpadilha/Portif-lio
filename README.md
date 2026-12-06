@@ -26,7 +26,7 @@ npm test
 npm run build
 ```
 
-O `typecheck` valida a sintaxe dos módulos JavaScript (o projeto não contém TypeScript). O build estático valida arquivos publicados, JSONs e tags principais do `index.html`.
+O `typecheck` valida a sintaxe dos módulos JavaScript (o projeto não contém TypeScript). O build valida os arquivos, JSONs e tags principais, depois copia os arquivos estáticos para `dist/`, que é o diretório publicado pela Vercel.
 
 ## Deploy
 
